@@ -21,7 +21,7 @@ function App() {
 
   return (
     <>
-      <main className='flex flex-row'>
+      <main className='flex flex-row w-full'>
         <MenuBar
           projects={projects}
           selectedProject={selectedProject}

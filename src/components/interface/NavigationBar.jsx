@@ -1,5 +1,7 @@
 export default function NavigationBar() {
     return (
-        <p>Projects / Project</p>
+        <section className="p-8">
+             <p>📁 <span className="text-title-menu-font">Projects</span> / Project</p>
+        </section>
     )
 }

@@ -4,7 +4,7 @@ import ProjectForm from "./ProjectForm.jsx";
 
 export default function MainContent({ selectedProject, isCreatingProject }) {
     return (
-        <section>
+        <section className="grow">
             <NavigationBar />
             {isCreatingProject ?  <ProjectForm /> : <ProjectTasks selectedProject={selectedProject} /> }
         </section>
