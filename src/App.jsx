@@ -10,7 +10,7 @@ function App() {
   const [selectedProjectTitle, setSelectedProjectTitle] = useState(projects[0]?.title || '');
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const selectedProject = projects.find((project) => project.title === selectedProjectTitle);
-  
+
 
   function handleSelectedProjectTitle(title) {
     setSelectedProjectTitle(title);
@@ -30,6 +30,19 @@ function App() {
     ));
   }
 
+  function handleToggleTask(taskDescription) {
+    setProjects((prevProjects) => prevProjects.map(
+      project => project.title === selectedProject.title ? {
+        ...project,
+        tasks: project.tasks.map(
+          task => task.descriptionTask === taskDescription ?
+            {...task, done: !task.done} :
+            task
+        )
+      } : project
+    ));
+  }
+
   console.log(selectedProjectTitle)
 
   return (
@@ -41,10 +54,11 @@ function App() {
           handleSelectedProjectTitle={handleSelectedProjectTitle}
           handleIsCreatingProject={handleIsCreatingProject}
         />
-        <MainContent 
-          selectedProject={selectedProject} 
-          isCreatingProject={isCreatingProject} 
-          handleAddTask={handleAddTaskProject} 
+        <MainContent
+          selectedProject={selectedProject}
+          isCreatingProject={isCreatingProject}
+          handleAddTask={handleAddTaskProject}
+          handleToggleTask={handleToggleTask}
         />
       </main>
     </>

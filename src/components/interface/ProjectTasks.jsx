@@ -1,7 +1,7 @@
 import Task from "../listItens/Task.jsx";
 import { useState } from "react";
 
-export default function ProjectTasks({ selectedProject, handleAddTask }) {
+export default function ProjectTasks({ selectedProject, handleAddTask, handleToggleTask }) {
 
     const [enteredTask, setEnteredTask] = useState('');
 
@@ -36,10 +36,15 @@ export default function ProjectTasks({ selectedProject, handleAddTask }) {
                 </div>
                 <div>
                     <section className="p-8">
-                        {selectedProject.tasks.map(
-                            
-                            task => <Task key={task.descriptionTask} task={task} />
-                        )}
+                        {
+                            selectedProject.tasks.map(
+                                task => <Task 
+                                        key={task.descriptionTask} 
+                                        task={task} 
+                                        handleToggleTask={() => handleToggleTask(task.descriptionTask)}
+                                    />
+                            )
+                        }
                     </section>
                 </div>
                 <div className="px-6 border rounded-md border-title-menu-font flex flex-row items-center justify-center gap-1">
@@ -50,8 +55,8 @@ export default function ProjectTasks({ selectedProject, handleAddTask }) {
                         onChange={(event) => setEnteredTask(event.target.value)}
                         value={enteredTask}
                     />
-                    <button 
-                        onClick={() => handleAddTask(enteredTask)} 
+                    <button
+                        onClick={() => handleAddTask(enteredTask)}
                         className="bg-main text-white text-left px-4 py-2 rounded-md flex w-30">
                         Add Task
                     </button>
