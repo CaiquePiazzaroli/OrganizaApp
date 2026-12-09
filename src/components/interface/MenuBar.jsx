@@ -5,7 +5,7 @@ import ProjectItem from "../listItens/ProjectItem.jsx";
 export default function MenuBar({
     projects,
     selectedProject,
-    handleSelectedProject,
+    handleSelectedProjectTitle,
     handleIsCreatingProject
 }) {
 
@@ -33,7 +33,7 @@ export default function MenuBar({
                                 key={project.title}
                                 project={project}
                                 isSelected={selectedProject.title === project.title}
-                                handleClick={() => handleSelectedProject(project)}
+                                handleClick={() => handleSelectedProjectTitle(project.title)}
                             />
                         )
                         :

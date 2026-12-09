@@ -1,6 +1,11 @@
 import Task from "../listItens/Task.jsx";
+import { useState } from "react";
 
-export default function ProjectTasks({ selectedProject }) {
+export default function ProjectTasks({ selectedProject, handleAddTask }) {
+
+    const [enteredTask, setEnteredTask] = useState('');
+
+
     return (
         <section className="p-8">
 
@@ -30,11 +35,26 @@ export default function ProjectTasks({ selectedProject }) {
                     <p className="text-sm text-sub-profile">Keep it Simple. Keep it moving.</p>
                 </div>
                 <div>
-                    <p className="p-8">
+                    <section className="p-8">
                         {selectedProject.tasks.map(
-                            task => <Task key={task.descrptionTask} task={task} />
+                            
+                            task => <Task key={task.descriptionTask} task={task} />
                         )}
-                    </p>
+                    </section>
+                </div>
+                <div className="px-6 border rounded-md border-title-menu-font flex flex-row items-center justify-center gap-1">
+                    <span className="text-4xl">+</span>
+                    <input
+                        type="text"
+                        className=" grow text-2xl p-4 w-full"
+                        onChange={(event) => setEnteredTask(event.target.value)}
+                        value={enteredTask}
+                    />
+                    <button 
+                        onClick={() => handleAddTask(enteredTask)} 
+                        className="bg-main text-white text-left px-4 py-2 rounded-md flex w-30">
+                        Add Task
+                    </button>
                 </div>
             </div>
         </section>

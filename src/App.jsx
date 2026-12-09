@@ -7,11 +7,13 @@ import MainContent from './components/interface/MainContent.jsx';
 function App() {
 
   const [projects, setProjects] = useState(PROJECTS);
-  const [selectedProject, setSelectedProject] = useState(projects[0]);
+  const [selectedProjectTitle, setSelectedProjectTitle] = useState(projects[0]?.title || '');
   const [isCreatingProject, setIsCreatingProject] = useState(false);
+  const selectedProject = projects.find((project) => project.title === selectedProjectTitle);
+  
 
-  function handleSelectedProject(project) {
-    setSelectedProject(project);
+  function handleSelectedProjectTitle(title) {
+    setSelectedProjectTitle(title);
     handleIsCreatingProject(false);
   }
 
@@ -19,16 +21,31 @@ function App() {
     setIsCreatingProject(isCreating);
   }
 
+  function handleAddTaskProject(newTaskText) {
+    setProjects((prevProjects) => prevProjects.map(
+      project => project.title === selectedProject.title ? {
+        ...project,
+        tasks: [...project.tasks, { descriptionTask: newTaskText, done: false }]
+      } : project
+    ));
+  }
+
+  console.log(selectedProjectTitle)
+
   return (
     <>
       <main className='flex flex-row w-full'>
         <MenuBar
           projects={projects}
           selectedProject={selectedProject}
-          handleSelectedProject={handleSelectedProject}
+          handleSelectedProjectTitle={handleSelectedProjectTitle}
           handleIsCreatingProject={handleIsCreatingProject}
         />
-        <MainContent selectedProject={selectedProject} isCreatingProject={isCreatingProject}/>
+        <MainContent 
+          selectedProject={selectedProject} 
+          isCreatingProject={isCreatingProject} 
+          handleAddTask={handleAddTaskProject} 
+        />
       </main>
     </>
   )
