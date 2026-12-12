@@ -10,7 +10,7 @@ export const PROJECTS = [
       },
       {
         descriptionTask: "Iniciar o primeiro módulo",
-        done: false,
+        done: true,
       },
     ],
   },

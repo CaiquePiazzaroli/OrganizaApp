@@ -21,7 +21,13 @@ function App() {
     setIsCreatingProject(isCreating);
   }
 
+  function handleCreatingProject(newProject) {
+    console.log(newProject)
+    setProjects((prevProjects) => [...prevProjects, newProject]);
+  }
+
   function handleAddTaskProject(newTaskText) {
+
     setProjects((prevProjects) => prevProjects.map(
       project => project.title === selectedProject.title ? {
         ...project,
@@ -36,7 +42,7 @@ function App() {
         ...project,
         tasks: project.tasks.map(
           task => task.descriptionTask === taskDescription ?
-            {...task, done: !task.done} :
+            { ...task, done: !task.done } :
             task
         )
       } : project
@@ -59,6 +65,7 @@ function App() {
           isCreatingProject={isCreatingProject}
           handleAddTask={handleAddTaskProject}
           handleToggleTask={handleToggleTask}
+          handleCreatingProject={handleCreatingProject}
         />
       </main>
     </>
